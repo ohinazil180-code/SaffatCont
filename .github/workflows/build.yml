@@ -23,12 +23,10 @@ jobs:
           tar -xzf src.tar.gz --strip-components=1
           rm src.tar.gz
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
-
-      - uses: android-actions/setup-android@v3
 
       - uses: gradle/actions/setup-gradle@v4
         with:
