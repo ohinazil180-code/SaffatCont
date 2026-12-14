@@ -18,7 +18,7 @@ android {
 
         // Public API key only. The SECRET stays on the token server (Render).
         buildConfigField("String", "STREAM_API_KEY", "\"strm_pk_k4swvgn6ctbx\"")
-        buildConfigField("String", "TOKEN_SERVER_URL", "\"https://saffatchat-server.onrender.com\"")
+        buildConfigField("String", "TOKEN_SERVER_URL", "\"https://saffatchat-server.onrender.com")
     }
 
     buildFeatures {
