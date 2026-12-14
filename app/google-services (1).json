@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "908310190205",
+    "project_id": "saffatchat-54a76",
+    "storage_bucket": "saffatchat-54a76.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:908310190205:android:69ef445a8d7e57d333f914",
+        "android_client_info": {
+          "package_name": "com.saffatchat.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBl0c2Pl8BOgM28tC0EvGQbh6j7509qYp4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
