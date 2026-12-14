@@ -18,7 +18,7 @@ android {
 
         // Public API key only. The SECRET stays on the token server (Render).
         buildConfigField("String", "STREAM_API_KEY", "\"strm_pk_k4swvgn6ctbx\"")
-        buildConfigField("String", "TOKEN_SERVER_URL", "\"https://saffatchat-server.onrender.com")
+        buildConfigField("String", "TOKEN_SERVER_URL", "\"https://saffatchat-server.onrender.com\"")
     }
 
     buildFeatures {
@@ -51,7 +51,7 @@ dependencies {
     implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.8.1")
 
-    implementation("io.getstream:stream-chat-android-compose:6.7.0")
-    implementation("io.getstream:stream-video-android-core:1.6.0")
-    implementation("io.getstream:stream-video-android-ui-compose:1.6.0")
+    implementation("io.getstream:stream-chat-android-compose:6.51.0")
+    implementation("io.getstream:stream-video-android-core:1.40.0")
+    implementation("io.getstream:stream-video-android-ui-compose:1.40.0")
 }
