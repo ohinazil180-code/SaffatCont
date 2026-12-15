@@ -37,7 +37,7 @@ fun ChatListScreen(onOpen: (String) -> Unit) {
     Box(Modifier.fillMaxSize()) {
         ChannelsScreen(
             title = "SaFFAtChAt",
-            onItemClick = { channel -> onOpen(channel.cid) }
+            onChannelClick = { channel -> onOpen(channel.cid) }
         )
         FloatingActionButton(
             onClick = { showNew = true },
@@ -78,7 +78,12 @@ fun createDirectChat(friendId: String, onSuccess: (String) -> Unit, onError: (St
     if (target.isEmpty() || target == me) return onError("Enter a friend's user ID")
     val channelId = directChannelId(me, target)
     ChatClient.instance()
-        .createChannel(channelType = "messaging", channelId = channelId, memberIds = listOf(me, target))
+        .createChannel(
+            channelType = "messaging",
+            channelId = channelId,
+            memberIds = listOf(me, target),
+            extraData = emptyMap()
+        )
         .enqueue { result ->
             if (result.isSuccess) onSuccess("messaging:$channelId")
             else onError("Could not create chat. Check the friend's user ID.")
