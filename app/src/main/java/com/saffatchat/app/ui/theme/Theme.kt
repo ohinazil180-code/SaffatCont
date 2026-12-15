@@ -7,7 +7,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import io.getstream.chat.android.compose.ui.theme.ChatTheme
-import io.getstream.video.android.compose.ui.VideoTheme
+import io.getstream.video.android.compose.theme.VideoTheme
 
 private val LightColors = lightColorScheme(
     primary = Color(0xFF075E54),
