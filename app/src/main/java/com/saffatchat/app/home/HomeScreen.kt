@@ -37,8 +37,8 @@ import com.saffatchat.app.chat.ChatListScreen
 import com.saffatchat.app.chat.ChatRoom
 import com.saffatchat.app.ui.theme.ThemeMode
 import io.getstream.chat.android.client.ChatClient
-import io.getstream.chat.android.client.models.Device
-import io.getstream.chat.android.client.models.PushProvider
+import io.getstream.chat.android.models.Device
+import io.getstream.chat.android.models.PushProvider
 import kotlinx.coroutines.tasks.await
 
 private enum class Tab(val label: String) { CHATS("Chats"), CALLS("Calls"), SETTINGS("Settings") }
@@ -52,7 +52,9 @@ fun HomeScreen(themeMode: ThemeMode, onThemeChange: (ThemeMode) -> Unit) {
     LaunchedEffect(Unit) {
         runCatching {
             val token = FirebaseMessaging.getInstance().token.await()
-            ChatClient.instance().addDevice(Device(token = token, pushProvider = PushProvider.FIREBASE)).enqueue()
+            ChatClient.instance()
+                .addDevice(Device(token = token, pushProvider = PushProvider.FIREBASE, providerName = null))
+                .enqueue()
         }
     }
 
@@ -131,7 +133,7 @@ fun SettingsScreen(themeMode: ThemeMode, onThemeChange: (ThemeMode) -> Unit) {
         Button(
             onClick = {
                 FirebaseAuth.getInstance().signOut()
-                ChatClient.instance().disconnect(true)
+                ChatClient.instance().disconnect(flushPersistence = true)
             },
             modifier = Modifier.padding(top = 24.dp)
         ) { Text("Sign out") }
