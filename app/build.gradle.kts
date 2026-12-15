@@ -50,7 +50,7 @@ dependencies {
     implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.8.1")
 
-    implementation("io.getstream:stream-chat-android-compose:6.51.0")
-    implementation("io.getstream:stream-video-android-core:1.40.0")
-    implementation("io.getstream:stream-video-android-ui-compose:1.40.0")
+        implementation("io.getstream:stream-chat-android-compose:6.+")
+    implementation("io.getstream:stream-video-android-core:1.+")
+    implementation("io.getstream:stream-video-android-ui-compose:1.+")
 }
