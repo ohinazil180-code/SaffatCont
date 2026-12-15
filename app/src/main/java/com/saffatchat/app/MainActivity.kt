@@ -1,6 +1,7 @@
 package com.saffatchat.app
 
 import android.Manifest
+import android.content.Context
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -36,11 +37,9 @@ import com.saffatchat.app.home.HomeScreen
 import com.saffatchat.app.ui.theme.SaffatTheme
 import com.saffatchat.app.ui.theme.ThemePrefs
 import io.getstream.chat.android.client.ChatClient
-import io.getstream.chat.android.client.models.User as ChatUser
-import io.getstream.video.android.core.GEO
+import io.getstream.chat.android.models.User as ChatUser
 import io.getstream.video.android.core.StreamVideo
 import io.getstream.video.android.core.StreamVideoBuilder
-import io.getstream.video.android.model.ApiKey
 import io.getstream.video.android.model.User as VideoUser
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.tasks.await
@@ -114,7 +113,7 @@ fun AppRoot() {
 }
 
 /** Gets a Stream token from our server, then connects chat and video. */
-suspend fun connectServices(ctx: android.content.Context, user: FirebaseUser) {
+suspend fun connectServices(ctx: Context, user: FirebaseUser) {
     val idToken = user.getIdToken(false).await().token ?: error("No Firebase token")
     val name = SaffatApp.pendingName?.takeIf { it.isNotBlank() }
         ?: user.displayName?.takeIf { it.isNotBlank() }
@@ -129,8 +128,7 @@ suspend fun connectServices(ctx: android.content.Context, user: FirebaseUser) {
     if (!StreamVideo.isInstalled) {
         StreamVideoBuilder(
             context = ctx,
-            apiKey = ApiKey(com.saffatchat.app.BuildConfig.STREAM_API_KEY),
-            geo = GEO.GLOBAL,
+            apiKey = BuildConfig.STREAM_API_KEY,
             user = VideoUser(id = user.uid, name = name, image = image),
             token = streamToken
         ).build()
